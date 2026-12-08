@@ -25,11 +25,17 @@ def check(line):
     if any(ord(ch) < 32 for ch in line):
         raise SystemExit("gate: control character found")
     line.encode("utf-8")
+    if "  " in line:
+        raise SystemExit("gate: double space found")
+    if not line.endswith("."):
+        raise SystemExit("gate: line must end with a full stop")
     # On-task guard: the line must be the plant's own review of its
     # caretaker, naming the watering and speaking in the plant's voice
-    # (photosynthesizing).
+    # (photosynthesizing), in review form (a star rating).
     if "watering" not in line or "photosynthesizing" not in line:
         raise SystemExit("guard: line must name the watering and speak as the plant")
+    if "stars" not in line:
+        raise SystemExit("guard: line must read as a review with a star rating")
 
 
 def main():
